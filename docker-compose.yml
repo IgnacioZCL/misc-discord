@@ -1,0 +1,11 @@
+services:
+  misc-discord:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: misc-discord
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production

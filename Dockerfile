@@ -1,0 +1,26 @@
+FROM node:20-bookworm-slim
+
+WORKDIR /app
+
+# Create a non-root user to run the bot.
+RUN groupadd -r misc && useradd -r -g misc misc
+
+# Copy dependency manifests first for better layer caching.
+COPY package*.json ./
+
+# Install production dependencies.
+# Use npm install instead of npm ci because lockfile native platform packages
+# may not match the container's architecture.
+RUN npm install --legacy-peer-deps --omit=dev
+
+# Copy application code.
+COPY . .
+
+# Remove package-lock.json if it was copied, since npm install regenerated it
+# and we don't want platform-specific lockfiles to confuse future builds.
+RUN rm -f package-lock.json
+
+# Run as the non-root user.
+USER misc
+
+CMD ["node", "index.js"]
