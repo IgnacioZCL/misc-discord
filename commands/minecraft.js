@@ -105,17 +105,19 @@ function resolveStatus(stats) {
   return { emoji: '🔴', label: 'Apagado', online: false };
 }
 
+const DEFAULT_CRAFTY_URL = 'https://minecraft.dfsys.cl';
+
 module.exports = {
   name: 'minecraft',
   aliases: ['mc', 'crafty'],
   description: 'List Crafty Controller Minecraft servers with status, CPU and RAM usage',
   async execute(message) {
-    const craftyUrl = (process.env.CRAFTY_URL || '').trim();
+    const craftyUrl = (process.env.CRAFTY_URL || DEFAULT_CRAFTY_URL).trim();
     const craftyToken = (process.env.CRAFTY_TOKEN || '').trim();
 
-    if (!craftyUrl || !craftyToken) {
+    if (!craftyToken) {
       return message.reply(
-        '❌ Crafty Controller no está configurado. Define `CRAFTY_URL` y `CRAFTY_TOKEN` en el `.env` de `misc-discord`.'
+        '❌ Crafty Controller no está configurado. Define `CRAFTY_TOKEN` en el `.env` de `misc-discord`.'
       );
     }
 
